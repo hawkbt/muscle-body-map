@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Platform, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { G, Path, Svg } from "react-native-svg";
 import {
   BODY_OUTLINE,
@@ -112,7 +112,8 @@ export function Body({
                         d={d}
                         fill={part.color}
                         onPress={() => press(slug, half)}
-                        accessible
+                        // On web react-native-svg would write `accessible` into the DOM as an invalid attribute.
+                        accessible={Platform.OS === "web" ? undefined : true}
                         accessibilityLabel={`${part.label}, ${tooltipDetail(part)}`}
                       />
                     );
