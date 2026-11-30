@@ -3,7 +3,7 @@
 An interactive map of the human body's muscles for **React** and **React Native** (Expo included).
 Color each muscle by how hard it works, and hover or tap it to see its name and effort.
 
-**[Live examples →](https://hawkbt.github.io/muscle-body-map/)**
+**[Live examples →](https://hawkbt.github.io/muscle-body-map/)** · [GitHub](https://github.com/hawkbt/muscle-body-map) · [npm](https://www.npmjs.com/package/muscle-body-map)
 
 - **28 muscle regions** on the front and back of the body, each with a left and a right side.
 - **Effort as color:** give a muscle a value from 0 to 100 and it gets a step of your color scale.

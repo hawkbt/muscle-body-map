@@ -19,9 +19,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Build first: the examples import the package by name, which resolves to dist/.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
       - run: pnpm demo:build
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
