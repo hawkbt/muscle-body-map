@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --bg: #0d0d0f; --card: #18181b; --line: #27272a; --text: #fafafa; --muted: #a1a1aa; --accent: #adf129; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+p { margin: 0 0 12px; color: var(--muted); }
+a { color: var(--accent); }
+code { font: 13px ui-monospace, "SF Mono", Menlo, monospace; }
+.intro { margin-bottom: 36px; }
+.install { display: inline-block; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+section { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+section.light { background: #fafafa; color: #18181b; border-color: #e4e4e7; }
+section.light p { color: #52525b; }
+.stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0; }
+.stage > div { width: min(44%, 190px); }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; font-size: 14px; padding: 8px 14px; min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+section.light button { border-color: #d4d4d8; }
+section.light button[aria-pressed="true"] { background: #18181b; color: #fafafa; }
+pre { margin: 12px 0 0; padding: 14px; overflow-x: auto; border-radius: 10px; background: #0d0d0f; color: #e4e4e7; font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+.legend { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.legend span.bar { display: flex; width: 120px; height: 6px; border-radius: 3px; overflow: hidden; }
+.legend span.bar i { flex: 1; }
+.selected { min-height: 24px; text-align: center; font-size: 14px; }
+.custom-tip { padding: 6px 10px; border-radius: 6px; background: #adf129; color: #0d0d0f; font: 600 12px system-ui, sans-serif; }

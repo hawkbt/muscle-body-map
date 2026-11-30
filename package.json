@@ -1,0 +1,88 @@
+{
+  "name": "muscle-body-map",
+  "version": "0.1.0",
+  "description": "Interactive map of the human body's muscles for React and React Native. Color muscles by how hard they work, with tooltips that show the name and the effort.",
+  "keywords": [
+    "muscle",
+    "muscles",
+    "body",
+    "body map",
+    "anatomy",
+    "fitness",
+    "workout",
+    "exercise",
+    "heatmap",
+    "svg",
+    "react",
+    "react-native",
+    "expo"
+  ],
+  "license": "MIT",
+  "author": "Jaseb Meza",
+  "homepage": "https://hawkbt.github.io/muscle-body-map/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hawkbt/muscle-body-map.git"
+  },
+  "bugs": "https://github.com/hawkbt/muscle-body-map/issues",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@12.23.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"src/**/*.test.tsx\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "vite examples/web",
+    "demo:build": "vite build examples/web",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "react-native-svg": ">=13"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": ">=18",
+    "react-dom": "^19.3.1",
+    "react-native": ">=0.72",
+    "react-native-svg": ">=13",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vite": "^8.4.0"
+  }
+}

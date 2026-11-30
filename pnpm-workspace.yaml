@@ -1,0 +1,7 @@
+# esbuild (for tsx and vite) ships its binary as an optional dependency; its install script isn't needed.
+allowBuilds:
+  esbuild: false
+# Only install releases at least 3 days old, and never accept a package with weaker provenance than before.
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
