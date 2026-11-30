@@ -1,6 +1,6 @@
 {
   "name": "muscle-body-map",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Interactive map of the human body's muscles for React and React Native. Color muscles by how hard they work, with tooltips that show the name and the effort.",
   "keywords": [
     "muscle",

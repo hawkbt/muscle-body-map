@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Platform, Text, View, type StyleProp, type ViewStyle } from "react-native";
-import { G, Path, Svg } from "react-native-svg";
+import { G, Path, Svg, type PathProps } from "react-native-svg";
 import {
   BODY_OUTLINE,
   BODY_PARTS,
@@ -58,6 +58,16 @@ type Shown = { slug: MuscleSlug; half: BodyHalf };
 
 const HALVES = ["left", "right"] as const;
 
+/**
+ * Tap handling and the accessible name, per platform. On web, react-native-svg turns `onPress` into
+ * responder props it writes onto the DOM (React warns about each); with `onPress: null` it skips that
+ * and passes `onClick` through. `accessible`/`accessibilityLabel` would also land in the DOM, so web gets `aria-label`.
+ */
+function pressable(onPress: () => void, label?: string) {
+  if (Platform.OS === "web") return { onPress: null, onClick: onPress, ...(label ? { "aria-label": label } : {}) } as unknown as PathProps;
+  return label ? { onPress, accessible: true, accessibilityLabel: label } : { onPress };
+}
+
 export function Body({
   data,
   side = "front",
@@ -95,7 +105,7 @@ export function Body({
         {/* A wide stroke under the fill draws one line around the overlapping silhouette shapes. */}
         {t.border !== "none" ? BODY_OUTLINE.map((d) => <Path key={`b${d}`} d={d} fill="none" stroke={t.border} strokeWidth={2} />) : null}
         {BODY_OUTLINE.map((d) => (
-          <Path key={d} d={d} fill={t.outline} onPress={() => setShown(null)} />
+          <Path key={d} d={d} fill={t.outline} {...pressable(() => setShown(null))} />
         ))}
         {BODY_PARTS[side]
           .filter((part) => !hiddenParts.includes(part.slug) && partInView(side, part.slug, view))
@@ -111,10 +121,7 @@ export function Body({
                         key={d}
                         d={d}
                         fill={part.color}
-                        onPress={() => press(slug, half)}
-                        // On web react-native-svg would write `accessible` into the DOM as an invalid attribute.
-                        accessible={Platform.OS === "web" ? undefined : true}
-                        accessibilityLabel={`${part.label}, ${tooltipDetail(part)}`}
+                        {...pressable(() => press(slug, half), `${part.label}, ${tooltipDetail(part)}`)}
                       />
                     );
                   }),
