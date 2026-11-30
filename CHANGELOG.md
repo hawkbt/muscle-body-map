@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1
+
+- `muscle-body-map/react` is marked `"use client"`, so it can be imported from a Next.js server component.
+
+## 0.1.0
 
 First release: `Body` for React and React Native, 28 muscle regions on the front and back,
 effort values with a color scale, dark and light themes, an optional tooltip, and upper / lower / full views.
